@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@cloud</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=EB+Garamond&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --card: #141514;
+      --line: #ffffff14;
+      --tx: #e9ece8;
+      --mut: #8d928c;
+      --grn: #6fa56a;
+    }
+
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+a,
+button {
+  outline: none;
+}
+
+        html {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      min-height: 100%;
+      padding: 24px;
+    }
+    h1,
+    .disp {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    button {
+      font: inherit;
+      color: var(--tx);
+      background: #1e201e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    button:hover {
+      background: #292c29;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    .soc:focus-visible {
+      outline: 2px solid var(--grn);
+      outline-offset: 2px;
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #030303;
+      overflow: hidden;
+    }
+
+    #bg .img {
+  position: absolute;
+  inset: -2%;
+  background: radial-gradient(ellipse at 30% 40%, #bbb 0, #444 50%, #050505 100%) center / cover;
+  filter: grayscale(1) contrast(1.25) brightness(.95);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+    #bg .dots {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(#000c 1px, transparent 1.5px) 0 0 / 3px 3px;
+      opacity: .55;
+    }
+
+    #bg .vig {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, #0000 25%, #000b 100%);
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 56px;
+      perspective: 1400px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 20px 60px #000a;
+    }
+
+    .socials {
+      width: 230px;
+      transform: rotateY(14deg) rotateZ(-3deg);
+      transition: background .2s, transform .2s;
+    }
+
+    .socials h3 {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .3em;
+      color: var(--mut);
+      margin: 0 0 10px 2px;
+    }
+
+    .soc {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      background: #161816;
+      border: 1px solid var(--line);
+      color: #e8457a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: background .2s, transform .2s;
+    }
+
+    .soc:hover {
+      background: #1e211e;
+      transform: translateX(4px);
+    }
+
+        .soc svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    .soc b {
+      margin-left: auto;
+      color: var(--mut);
+      font-weight: 400;
+    }
+
+    .profile {
+      position: relative;
+      width: 420px;
+      max-width: 100%;
+      overflow: hidden;
+      border-radius: 30px;
+    }
+
+    .banner {
+      height: 145px;
+      background: #1b2a1a center / cover;
+    }
+
+    .pbody {
+      position: relative;
+      padding: 0 24px 22px;
+    }
+
+    .av {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-top: -48px;
+    }
+
+    .av #avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #141514;
+  object-fit: cover;
+  background: #222;
+}
+    .deco {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  z-index: 2;
+  right: 2px;
+  bottom: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #141514;
+  background: #80848e;
+}
+        h1 {
+      font-size: 30px;
+      margin: 14px 0 8px;
+      letter-spacing: .01em;
+      width: fit-content;
+      background: linear-gradient(90deg, #4a4a4a 0%, #f2f2f2 25%, #6b6b6b 50%, #f2f2f2 75%, #4a4a4a 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: silver 5s linear infinite;
+    }
+
+    @keyframes silver {
+      from {
+        background-position: 0% 50%;
+      }
+
+      to {
+        background-position: -250% 50%;
+      }
+    }
+    .tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid;
+    }
+
+    .tag.purple {
+      color: #cbb6ff;
+      border-color: #6b4bd1;
+      background: #22134a;
+    }
+
+    .tag.gold {
+      color: #f0c765;
+      border-color: #a98219;
+      background: #2e2308;
+    }
+
+    .bio {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .act {
+      font-size: 13px;
+      color: var(--grn);
+      margin-top: 8px;
+      min-height: 1em;
+    }
+
+    .sep {
+      border-top: 1px solid var(--line);
+      margin: 16px 0 14px;
+    }
+
+    .handle {
+      font-size: 13px;
+      color: var(--mut);
+    }
+
+    .music {
+      width: 310px;
+      transform: rotateY(-14deg) rotateZ(4deg);
+      transform-style: preserve-3d;
+      transition: background .2s, transform .2s;
+    }
+
+    .flipper {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .8s cubic-bezier(.3, .7, .2, 1);
+      will-change: transform;
+    }
+
+    .flipper.flip {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      padding: 14px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .front {
+      position: relative;
+    }
+
+    .back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 4px 2px 0;
+    }
+
+    .art {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta {
+      padding: 14px 4px 0;
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 17px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .artist {
+      color: var(--mut);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .bar {
+      position: relative;
+      height: 5px;
+      background: #2a2c2a;
+      border-radius: 9px;
+      margin: 14px 0 6px;
+      cursor: pointer;
+    }
+
+    .bar span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: var(--grn);
+      border-radius: 9px;
+    }
+
+    .times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--mut);
+    }
+
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ctrl .sp {
+      flex: 1;
+    }
+
+    .lyr {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-size: 16px;
+      line-height: 1.6;
+      padding: 4px 2px;
+    }
+
+    .lyr textarea {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      background: #151715;
+      color: var(--tx);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      font: inherit;
+      resize: none;
+    }
+
+    .empty {
+      color: var(--mut);
+      font-style: italic;
+    }
+
+    .admin {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .admin.on {
+      display: flex;
+    }
+
+    .admin input {
+      flex: 1;
+      min-width: 0;
+      background: #101210;
+      color: var(--tx);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    #yt {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 200px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+
+    .foot {
+      position: fixed;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .3em;
+      color: #ffffff30;
+    }
+
+    @media (max-width: 1000px) {
+            .stage {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .socials,
+      .music {
+        transform: none;
+        width: 420px;
+        max-width: 100%;
+      }
+    }
+        @keyframes float {
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -10px;
+      }
+    }
+
+    .socials {
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .profile {
+      animation: float 8s ease-in-out -2s infinite;
+    }
+
+    .music {
+      animation: float 7.5s ease-in-out -4s infinite;
+    }
+    .gate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+    background: #000;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  transition: opacity .6s;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.gate.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-icon {
+  color: #e5395f;
+  margin-bottom: 36px;
+}
+
+.gate h2 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.gate p {
+  width: 100%;
+  max-width: 560px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #c4c4c4;
+  margin-bottom: 30px;
+}
+
+.gate-btn {
+  background: #ff2d6f;
+  color: #fff;
+  border: 0;
+  border-radius: 99px;
+  padding: 16px 44px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.gate-btn:hover {
+  background: #ff4783;
+}
+
+.gate-back {
+  background: none;
+  border: 0;
+  color: #ff2d6f;
+  font-size: 14px;
+  margin-top: 16px;
+  padding: 6px;
+}
+
+.gate-back:hover {
+  background: none;
+  text-decoration: underline;
+}
+  </style>
+</head>
+<body>
+  <div id="bg">
+    <div class="img" id="bgimg"></div>
+    <div class="dots"></div>
+    <div class="vig"></div>
+  </div>
+
+  <div class="gate" id="gate">
+    <svg class="gate-icon" viewBox="0 0 64 64" width="88" height="88" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <circle cx="30" cy="34" r="26" stroke-dasharray="140 24" transform="rotate(-23 30 34)"/>
+      <path d="M52 5v14M45 12h14"/>
+      <text x="30" y="43" text-anchor="middle" font-size="26" font-weight="600" fill="currentColor" stroke="none" font-family="system-ui, sans-serif">18</text>
+    </svg>
+    <h2>NSFW Content</h2>
+    <p>The term "NSFW" means "Not Safe For Work." The material on this page could include graphic or explicit imagery. To continue, verify that you are of legal age to view it.</p>
+    <button class="gate-btn" id="enter">Yes, I am over 18</button>
+    <button class="gate-back" id="leave">No, take me back.</button>
+  </div>
+
+  <main class="stage" id="stage">
+
+  
+    <aside class="socials" id="socials">
+      <h3>SOCIALS</h3>
+    </aside>
+
+    <section class="card profile">
+      <div class="banner" id="banner"></div>
+      <div class="pbody">
+  <div class="av">
+    <img id="avatar" alt="" src="">
+    <img class="deco" id="deco" alt="" hidden>
+    <span class="dot" id="dot" title="offline"></span>
+  </div>
+  <h1 id="name"></h1>
+        <div class="tags" id="tags"></div>
+        <p class="bio" id="bio"></p>
+        <p class="act" id="act"></p>
+        <div class="sep"></div>
+        <p class="handle" id="handle"></p>
+      </div>
+    </section>
+
+    <section class="music" id="music">
+      <div class="flipper" id="flipper">
+        <div class="face card front">
+          <div class="art">
+            <img id="cover" alt="Album art" src="">
+          </div>
+          <div class="meta">
+            <div class="title disp" id="ttl">No song yet</div>
+            <div class="artist" id="art">Add a YouTube link</div>
+            <div class="bar" id="bar"><span id="prog"></span></div>
+            <div class="times">
+              <span id="cur">0:00</span>
+              <span id="dur">0:00</span>
+            </div>
+          </div>
+          <div class="ctrl">
+              <button id="play" aria-label="Play"></button>
+  <button id="mute" aria-label="Mute"></button>
+  <button id="next" aria-label="Next song" hidden></button>
+  <span class="sp"></span>
+            <button id="lyrBtn">Lyrics</button>
+          </div>
+          <div class="admin" id="admin">
+            <input id="url" placeholder="Paste YouTube link" aria-label="YouTube link">
+            <button id="add">Add song</button>
+            <button id="copy">Copy config</button>
+          </div>
+        </div>
+
+        <div class="face card back">
+          <div class="bhead">
+            <div>
+              <div class="title disp" id="bttl"></div>
+              <div class="artist" id="bart"></div>
+            </div>
+            <button id="back">Back</button>
+          </div>
+          <div class="lyr" id="lyr"></div>
+          <button id="saveLy" hidden>Save lyrics</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="yt"></div>
+  <div class="foot">.</div>
+
+  <script>
+    const CFG = {
+      discordId: "958614271221182484",
+      name: "eclipse",
+      bio: "sobrang nigga lang kasi nito baby",
+      handle: "@shit",
+      tags: [
+        { t: "rm$", c: "purple" },
+        { t: "heartrev", c: "gold" }
+      ],
+      banner: "https://i.imgur.com/EzBujlF.png",
+      background: "https://i.imgur.com/bGfBVsq.gif",
+            socials: [
+        { name: "Spotify", icon: "spotify", url: "https://open.spotify.com/user/31x5u7mi6iduaumybgkdhaghq2ba?si=ztAHPle3TbGeQCtbSYhg_g&utm_source=copy-link&sci=spotify%3Acard-config%3A4Wm4vktpmENydqannnY993&nd=1&dlsi=3515a8ddc8f74919", color: "#1db954" },
+        { name: "Instagram", icon: "instagram", url: "https://instagram.com/username", color: "#e8457a" },
+        { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@cloudheartrev", color: "#ff3b3b" },
+        { name: "TikTok", icon: "tiktok", url: "https://tiktok.com/@clodd.1", color: "#25f4ee" }
+      ],
+      songs: [
+  {
+    url: "https://music.youtube.com/watch?v=y2sY43GhOfA&si=MjN_FiPDavP4c4fW&drli=1",
+    lyrics: `[Verse 1]
+Pagod ka na naman sa trabaho
+Oh, nakabusangot na naman ulit
+'Di ba sabi sa 'yo, magkakampi tayo?
+'Wag ka naman dito sa'kin magsungit
+Kumain ka na ba? (Kumain ka na ba?)
+Gusto mo ng kape? (Gusto ba ng kape?)
+Anong pampawala sa init ng ulo mo?
+At dadalhin ko nang mas mabilis pa sa alas kuwatro
+Kwarto ay nais ko na bagong palit ang punda't sapin
+'Di kami papakita kung mala-gusay
+Oh, 'ta mo, humarap ka sa salamin
+Gaanan mo lang ang pakiramdam
+'Wag na ako, oh, walang makikialam
+Andito lang ako sa tabi mo
+Ako ang bahala sa 'yo, sa tuwing naiilang
+
+[Chorus]
+Let me cater to you, my baby, this is your day
+Mahalin, kahit trabaho ko every day
+Makinig ka na sa'kin 'pag sinabi ko sa 'yo na
+Paagusin mo lang ang nadarama mo, bae
+Dapat groovy ka lang, 'di naman masamang ma-late
+Pa-doobie doobie na lang, I'll never judge you, take a break
+Turn off that stupid alarm, iced coffee o mango shake?
+'Lika, pagsisilbihan kita, masyado kang stressed
+Sa 'yo na magaan, pampatanggal ng inis
+Oh, TL ako sa 'yo, kaya TLC ang kapalit
+Sige, sa 'kin ka tumakbo
+Kung kailangan mo ng makikinig`
+  }
+]
+};
+
+    const COLORS = {
+      online: "#23a55a",
+      idle: "#f0b232",
+      dnd: "#f23f43",
+      offline: "#80848e"
+    };
+        const SOCIAL_ICONS = {
+      spotify: `<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="currentColor"/><g fill="none" stroke="#161816" stroke-width="1.7" stroke-linecap="round"><path d="M6.8 9.2c3.5-1 7.6-.7 10.6 1.1"/><path d="M7.4 12.4c3-.8 6.2-.5 8.7 1"/><path d="M8.1 15.4c2.4-.6 4.7-.4 6.7.8"/></g></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#161816"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5v10.8a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3.5c.4 2.6 2.2 4.4 5 4.6"/></svg>`
+    };
+    
+    const ICONS = {
+  play: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`,
+  pause: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
+  next: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5v14l9-7z"/><rect x="16" y="5" width="2.5" height="14" rx="1"/></svg>`,
+  volumeOn: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
+  volumeOff: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>`
+};
+
+    const $ = id => document.getElementById(id);
+    const EDIT = new URLSearchParams(location.search).has("edit");
+
+    const safe = (fn, fallback) => {
+      try {
+        return fn();
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    const fmt = s => {
+      s = Math.floor(s || 0);
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    };
+
+    const vid = u => {
+      const m = (u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+      if (m) return m[1];
+      return /^[\w-]{11}$/.test(u || "") ? u : null;
+    };
+
+    const clean = t =>
+      t.replace(/\s*[\(\[](official|lyric|audio|music|visuali|hd|4k)[^\)\]]*[\)\]]/gi, "").trim();
+
+    let songs = EDIT
+      ? safe(() => JSON.parse(localStorage.getItem("songs")), null) || CFG.songs
+      : CFG.songs;
+
+    let idx = 0;
+    let player;
+    let ready = false;
+    let entered = false;
+    let editingLyrics = false;
+
+    function setupStatic() {
+      if (CFG.background) $("bgimg").style.backgroundImage = `url("${CFG.background}")`;
+      if (CFG.banner) $("banner").style.backgroundImage = `url("${CFG.banner}")`;
+
+      document.title = CFG.name;
+      $("name").textContent = CFG.name;
+      $("bio").textContent = CFG.bio;
+      $("handle").textContent = CFG.handle;
+
+      CFG.tags.forEach(x => {
+        const span = document.createElement("span");
+        span.className = "tag " + x.c;
+        span.textContent = x.t;
+        $("tags").append(span);
+      });
+
+      CFG.socials.forEach(s => {
+        const a = document.createElement("a");
+        a.className = "soc";
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.style.color = s.color;
+                a.innerHTML = `${SOCIAL_ICONS[s.icon] || ""}${s.name}<b>↗</b>`;
+        $("socials").append(a);
+      });
+    }
+
+    function applyPresence(d) {
+      if (!d || !d.discord_user) return;
+
+      const u = d.discord_user;
+
+      $("avatar").src = u.avatar
+        ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
+        : `https://cdn.discordapp.com/embed/avatars/${(Number(u.id) >> 22) % 6}.png`;
+const deco = u.avatar_decoration_data;
+$("deco").hidden = !deco;
+
+if (deco) {
+  $("deco").src = `https://cdn.discordapp.com/avatar-decoration-presets/${deco.asset}.png?size=240&passthrough=true`;
+}
+      $("name").textContent = u.global_name || CFG.name;
+      $("handle").textContent = "@" + u.username;
+      $("dot").style.background = COLORS[d.discord_status] || COLORS.offline;
+      $("dot").title = d.discord_status;
+      const activity = (d.activities || []).find(x => x.type !== 4);
+      const custom = (d.activities || []).find(x => x.type === 4);
+
+      $("act").textContent = activity
+        ? (activity.type === 2 ? "Listening to " : activity.type === 0 ? "Playing " : "") +
+          activity.name +
+          (activity.details ? " · " + activity.details : "")
+        : (custom && custom.state ? custom.state : "");
+    }
+
+    function lanyard() {
+      if (!/^\d+$/.test(CFG.discordId)) return;
+
+      fetch("https://api.lanyard.rest/v1/users/" + CFG.discordId)
+        .then(r => r.json())
+        .then(j => j.success && applyPresence(j.data))
+        .catch(() => {});
+
+      let ws;
+      let heartbeat;
+
+      const connect = () => {
+        ws = new WebSocket("wss://api.lanyard.rest/socket");
+
+        ws.onmessage = e => {
+          const m = JSON.parse(e.data);
+
+          if (m.op === 1) {
+            ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: CFG.discordId } }));
+            heartbeat = setInterval(() => ws.send(JSON.stringify({ op: 3 })), m.d.heartbeat_interval);
+          }
+
+          if (m.op === 0) applyPresence(m.d);
+        };
+
+        ws.onclose = () => {
+          clearInterval(heartbeat);
+          setTimeout(connect, 5000);
+        };
+      };
+
+      connect();
+    }
+
+    async function fillMeta(s) {
+      const id = vid(s.url);
+      if (!id) return;
+
+      s.id = id;
+      if (s.title) return;
+
+      try {
+        const res = await fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id));
+        const j = await res.json();
+
+        let title = clean(j.title || "");
+        let artist = (j.author_name || "").replace(/\s*-\s*Topic$/i, "").replace(/VEVO$/i, "");
+
+        const parts = title.split(" - ");
+        if (parts.length > 1 && !/topic/i.test(j.author_name || "")) {
+          artist = parts[0];
+          title = parts.slice(1).join(" - ");
+        }
+
+        s.title = title || "Unknown";
+        s.artist = artist;
+      } catch (e) {
+        s.title = "Unknown song";
+        s.artist = "";
+      }
+    }
+
+    function renderLyrics() {
+      const s = songs[idx];
+      const box = $("lyr");
+
+      box.innerHTML = "";
+
+      if (editingLyrics && EDIT) {
+        const textarea = document.createElement("textarea");
+        textarea.id = "lyTxt";
+        textarea.value = (s && s.lyrics) || "";
+        textarea.placeholder = "Paste lyrics here";
+        box.append(textarea);
+        $("saveLy").hidden = false;
+        return;
+      }
+
+      $("saveLy").hidden = true;
+
+      const text = document.createElement("div");
+      if (s && s.lyrics) {
+        text.textContent = s.lyrics;
+      } else {
+        text.className = "empty";
+        text.textContent = "No lyrics yet.";
+      }
+      box.append(text);
+    }
+        function startSong() {
+      const s = songs[idx];
+      if (!ready || !s || !s.id) return;
+
+      if (entered) {
+        player.loadVideoById(s.id);
+      } else {
+        player.cueVideoById(s.id);
+      }
+    }
+
+    async function show(i) {
+      const s = songs[i];
+
+      if (!s) {
+        $("lyr").innerHTML = "";
+        return;
+      }
+
+      await fillMeta(s);
+
+      $("cover").src = `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`;
+      $("ttl").textContent = s.title;
+      $("art").textContent = s.artist || "";
+      $("bttl").textContent = s.title;
+      $("bart").textContent = s.artist || "";
+      $("prog").style.width = "0";
+      $("cur").textContent = "0:00";
+      $("dur").textContent = "0:00";
+      $("next").hidden = songs.length < 2;
+
+      renderLyrics();
+
+      startSong();
+    }
+
+    function persist() {
+      if (!EDIT) return;
+
+      safe(() => localStorage.setItem(
+        "songs",
+        JSON.stringify(songs.map(({ url, lyrics, title, artist }) => ({ url, lyrics, title, artist })))
+      ));
+    }
+
+    function next() {
+      if (songs.length < 2) return;
+
+      idx = (idx + 1) % songs.length;
+            show(idx);
+    }
+
+    function flip(on) {
+      $("flipper").classList.toggle("flip", on);
+      editingLyrics = on && EDIT;
+      renderLyrics();
+    }
+
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player("yt", {
+        height: "200",
+        width: "200",
+        playerVars: { playsinline: 1, controls: 0 },
+        events: {
+                    onReady: () => {
+            ready = true;
+            startSong();
+          },
+          onStateChange: e => {
+      $("play").innerHTML = e.data === 1 ? ICONS.pause : ICONS.play;
+            if (e.data === 0) next();
+          }
+        }
+      });
+
+      setInterval(() => {
+        if (!ready || !player.getDuration) return;
+
+        const duration = player.getDuration();
+        const current = player.getCurrentTime();
+
+        if (duration) {
+          $("prog").style.width = (current / duration * 100) + "%";
+          $("cur").textContent = fmt(current);
+          $("dur").textContent = fmt(duration);
+        }
+      }, 500);
+    };
+function setupIcons() {
+  $("play").innerHTML = ICONS.play;
+  $("mute").innerHTML = ICONS.volumeOn;
+  $("next").innerHTML = ICONS.next;
+}
+
+    function setupPlayerControls() {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      document.head.append(script);
+
+      $("play").onclick = () => {
+        if (!ready || !songs[idx]) return;
+        player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+      };
+
+      $("mute").onclick = () => {
+  if (!ready) return;
+
+  const muted = player.isMuted();
+  muted ? player.unMute() : player.mute();
+  $("mute").innerHTML = muted ? ICONS.volumeOn : ICONS.volumeOff;
+};
+
+      $("next").onclick = next;
+
+      $("bar").onclick = e => {
+        if (!ready) return;
+        const rect = $("bar").getBoundingClientRect();
+        player.seekTo(player.getDuration() * (e.clientX - rect.left) / rect.width, true);
+      };
+
+      $("lyrBtn").onclick = () => flip(true);
+      $("back").onclick = () => flip(false);
+    }
+        function setupEnter() {
+      $("enter").onclick = () => {
+  entered = true;
+  startSong();
+  const g = $("gate");
+  requestAnimationFrame(() => g.classList.add("hide"));
+  setTimeout(() => { g.style.display = "none"; }, 650);
+};
+
+      $("leave").onclick = () => history.back();
+    }
+
+    function setupEditMode() {
+      if (!EDIT) return;
+
+      $("admin").classList.add("on");
+
+      $("add").onclick = async () => {
+        const link = $("url").value.trim();
+
+        if (!vid(link)) {
+          $("url").value = "";
+          $("url").placeholder = "Not a valid YouTube link";
+          return;
+        }
+
+        songs.push({ url: link, lyrics: "" });
+        idx = songs.length - 1;
+        $("url").value = "";
+
+        await show(idx);
+        persist();
+
+        
+        flip(true);
+      };
+
+      $("saveLy").onclick = () => {
+        songs[idx].lyrics = $("lyTxt").value;
+        persist();
+        editingLyrics = false;
+        renderLyrics();
+      };
+
+      $("copy").onclick = () => {
+        const out = JSON.stringify(
+          songs.map(({ url, lyrics, title, artist }) => ({ url, lyrics, title, artist })),
+          null,
+          2
+        );
+
+        const copied = navigator.clipboard ? navigator.clipboard.writeText(out) : Promise.reject();
+
+        copied.then(
+          () => ($("copy").textContent = "Copied"),
+          () => prompt("Copy this into CFG.songs:", out)
+        );
+      };
+    }
+
+    function setupTilt() {
+  if (!matchMedia("(min-width:1001px)").matches) return;
+
+  const soc = $("socials");
+  const mus = $("music");
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+
+  const render = () => {
+    cx += (tx - cx) * .08;
+    cy += (ty - cy) * .08;
+
+    soc.style.transform = `rotateY(${14 + cx * 8}deg) rotateX(${-cy * 6}deg) rotateZ(-3deg)`;
+    mus.style.transform = `rotateY(${-14 + cx * 8}deg) rotateX(${-cy * 6}deg) rotateZ(4deg)`;
+
+    raf = (Math.abs(tx - cx) > .0005 || Math.abs(ty - cy) > .0005)
+      ? requestAnimationFrame(render)
+      : 0;
+  };
+
+  addEventListener("mousemove", e => {
+    tx = e.clientX / innerWidth - .5;
+    ty = e.clientY / innerHeight - .5;
+    if (!raf) raf = requestAnimationFrame(render);
+  }, { passive: true });
+}
+
+        setupStatic();
+    setupIcons();
+    lanyard();
+    setupPlayerControls();
+    setupEnter();
+    setupEditMode();
+    setupTilt();
+    show(idx);
+  </script>
+</body>
+</html>
